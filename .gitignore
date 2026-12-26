@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+*.pyc
+__pycache__/
+.env
+.env.*
+*.local.*
+*.zip
+*.log
+.idea/
+.vscode/
+playwright-report/
+test-results/
