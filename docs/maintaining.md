@@ -17,6 +17,7 @@
 日常使用无需安装依赖。开发测试使用 Node.js 和 Playwright。在单独的开发环境准备好 Playwright 及 Chromium 后，从项目根目录运行以下命令。
 
 ```sh
+node scripts/sync-coach.cjs --check
 node tests/smoke.cjs
 ```
 
@@ -26,3 +27,11 @@ node tests/smoke.cjs
 - 在 320、390、768 和 1366 像素宽度下检查页面是否横向溢出。
 - 在独立浏览器上下文中模拟剪贴板成功和失败，校验复制内容。测试不会发起任何 AI 任务。
 - 人工检查桌面和手机构图、键盘访问、外链来源和许可。发布时请从干净目录按清单打包，切勿把自己的学习档案或浏览器数据放进发布包。
+
+## 同步陪练入口
+
+九条约定和第一课在 [AGENTS.md](../AGENTS.md) 中维护，三门原题取自 [lessons.js](../assets/lessons.js)。修改后运行 `node scripts/sync-coach.cjs`，再执行上面的检查。命令仅需 Node.js，不访问网络。保留 AGENTS.md 中的课程标记。更新时一并提交静态文件，这样双击 index.html 也能复制全文。
+
+- [coach.txt](../coach.txt) 和 [coach.js](../assets/coach.js) 提供同一段启动指令。前者供直接阅读，后者供离线网页使用。
+- [SKILL.md](../skills/anistudio-coach/SKILL.md) 和技能目录下的 LICENSE 也由上述命令生成。单独分享时带上整个技能目录。Claude Code 和 Cursor 的仓库提示分别在 [CLAUDE.md](../CLAUDE.md) 与 [anistudio.mdc](../.cursor/rules/anistudio.mdc)。
+- 发布后检查站点根目录下的 coach.txt 能否直接读取。用空白对话分别测试仅发链接、请求安装、首次开课和「我什么都不会」。确认助手没有虚构安装或读取成功，能等待回答并保留学员的原始兴趣。实际表现取决于具体工具。

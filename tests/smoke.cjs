@@ -3,6 +3,8 @@ const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const fullPrompt=readFileSync(path.resolve(__dirname,'../coach.txt'),'utf8').replace(/\r\n/g,'\n');
 const entry= process.argv[2] || pathToFileURL(path.resolve(__dirname,'../index.html')).href;
 
 async function run() {
@@ -19,6 +21,13 @@ async function run() {
     await page.goto(entry);
     await page.waitForSelector('.cover');
     assert.equal(await page.locator('.cover').count(),3);
+    const coach=page.getByRole('button',{name:'复制 AI 陪练指令',exact:true});
+    await coach.press('Enter');
+    await page.waitForFunction(()=>document.querySelector('#coach-status').textContent.includes('已复制'));
+    assert.equal(await page.evaluate(()=>window.copied),fullPrompt);
+    assert.equal(await page.isVisible('#coach-manual'),false);
+    const material=await page.evaluate(()=>courses.flatMap(c=>[c.seed,c.brief,c.ask,c.next]));
+    for(const line of material)assert.ok(fullPrompt.includes(line),line);
     await page.click('.hero a');
     await page.getByRole('heading',{name:'你为什么喜欢这个视频？',exact:true}).waitFor();
     await page.click('a.next[href="#course/0"]');
@@ -60,6 +69,7 @@ async function run() {
     await page.selectOption('select','');
     assert.equal(await page.locator('.docs a').count(),32);
     const pages=await page.evaluate(()=>['home','saved','resources','about','all',...known]);
+    assert.equal(pages.length,40);
     for(const width of [1366,390,320,768]){
       await page.setViewportSize({width,height:880});
       for(const key of pages){
@@ -91,8 +101,25 @@ async function run() {
     assert.match(await page.inputValue('textarea.manual'),/指挥家/);
     await page.goto(entry+'#course/99');
     await page.waitForSelector('.cover');
+    await page.setViewportSize({width:320,height:720});
+    await coach.click();
+    const manual=page.locator('#coach-manual');
+    await manual.waitFor();
+    assert.equal(await manual.inputValue(),fullPrompt);
+    await page.getByRole('button',{name:'全选指令'}).click();
+    assert.equal(await manual.evaluate(el=>el.value.substring(el.selectionStart,el.selectionEnd)),fullPrompt);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+    await page.evaluate(()=>{document.execCommand=cmd=>{
+      if(cmd!=='copy')return false;
+      const el=document.activeElement;
+      window.legacy=el.value.substring(el.selectionStart,el.selectionEnd);
+      return true;
+    }});
+    await coach.click();
+    await manual.waitFor({state:'hidden'});
+    assert.equal(await page.evaluate(()=>window.legacy),fullPrompt);
     assert.deepEqual(errors,[]);
-    console.log('OK · '+pages.length+' routes × 4 widths, local storage, filtering, text-only input, copy and fallback');
+    console.log('OK · '+pages.length+' routes × 4 widths, local storage, filtering, text-only input, copy and fallback, coach keyboard/legacy/manual');
   } finally {await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

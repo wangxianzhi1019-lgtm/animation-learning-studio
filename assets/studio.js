@@ -26,6 +26,28 @@ function toggleStar(key){
   try{localStorage.setItem(keyName,JSON.stringify([...stars]));storage=true}catch{storage=false}
   document.getElementById('notify').textContent=storage?'':'浏览器已禁用本地存储，收藏仅本次有效。';
 }
+async function copyCoach(event){
+  const button=event.currentTarget;
+  const status=document.getElementById('coach-status');
+  const area=document.getElementById('coach-manual');
+  const panel=area.parentElement;
+  const finish=()=>{
+    panel.hidden=true;
+    status.textContent='已复制 ✓　粘贴到 AI 对话框，发送即可开课。';
+  };
+  try{await navigator.clipboard.writeText(coachPrompt);finish();return}catch{}
+  if(!button.isConnected)return;
+  area.value=coachPrompt;
+  panel.hidden=false;
+  area.focus({preventScroll:true});area.select();
+  try{
+    if(document.execCommand('copy')){
+      finish();button.focus({preventScroll:true});return;
+    }
+  }catch{}
+  status.textContent='自动复制受限，请手动复制下方完整指令。';
+  panel.scrollIntoView({block:'nearest'});
+}
 async function copyText(button,text){
   const original=button.dataset.original||button.textContent;
   button.dataset.original=original;
@@ -46,7 +68,21 @@ function home(){
     <div class="intro"><small>ANIMATION LEARNING STUDIO</small>
     <h1>从看懂别人的作品，<br>到做出自己的作品。</h1>
     <p>你可以依赖 AI 的技术，但不要放弃自己的判断。</p>
-    <a class="btn" href="#doc/watch">开始第一课　→</a></div></section>
+    <div class="hero-actions">
+      <button type="button" id="coach-copy" class="btn" aria-describedby="coach-status">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg>
+        复制 AI 陪练指令
+      </button>
+      <a class="btn first" href="#doc/watch">开始第一课 <span aria-hidden="true">→</span></a>
+    </div>
+    <div id="coach-status" role="status">复制后发给常用的 AI，无需安装或打开链接。</div>
+    </div></section>
+    <div class="manual-coach" hidden>
+      <label for="coach-manual">完整陪练指令</label> · 全选复制后，粘贴到 AI 对话中发送。
+      <textarea id="coach-manual" class="manual" readonly rows="6"></textarea>
+      <button id="select-coach" type="button">全选指令</button>
+      <a href="coach.txt" target="_blank" rel="noopener">查看纯文本 ↗</a>
+    </div>
     <div class="row title"><h2>三门创作课</h2><a href="#all">查看全部资料 →</a></div>
     <div class="grid">${courses.map((c,i)=>`<a class="cover" href="#course/${i}">${picture(i)}
       <div class="pad"><small>0${i+1}　/　${c.skill}</small><h3>${c.name}<span>↗</span></h3><p>${c.summary}</p></div></a>`).join('')}</div>
@@ -56,6 +92,11 @@ function home(){
      <a class="shelf" href="#resources"><span class="icon" aria-hidden="true">✧</span><span>画风图鉴与提示词手册<em>画风参考、创作模板与外部案例</em></span><b>→</b></a>
     </div>
     <p class="guide"><b>第一次来？</b> 打开一门课，写下想法或直接试用示例，复制练习到你习惯的 AI 对话框。读一遍它的建议，挑出最想改的一镜。</p>`;
+  document.getElementById('coach-copy').onclick=copyCoach;
+  document.getElementById('select-coach').onclick=()=>{
+    const area=document.getElementById('coach-manual');
+    area.focus();area.select();
+  };
 }
 function cards(keys){
   return `<div class="docs">${keys.map(k=>`<a href="#doc/${k}"><small>${docs[k].group}</small>${escapeText(docs[k].label)}</a>`).join('')}</div>`;

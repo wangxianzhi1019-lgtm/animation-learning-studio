@@ -1,0 +1,4 @@
+interface:
+  display_name: "AniStudio 动画创作陪练"
+  short_description: "从喜欢的瞬间出发，练习分镜、动作和改稿，每次做一个创作决定"
+  default_prompt: "请用 $anistudio-coach 陪我上第一课，先问我一个问题。"

@@ -31,9 +31,17 @@ small{font:600 13px/1.5 Consolas,monospace;letter-spacing:.105em;color:var(--rus
 .studio{position:absolute;width:65%;right:0;top:50%;transform:translateY(-50%);background-position:left top;z-index:-2}
 .hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c322e 32%,#0c322efc 35%,#0c322ebd 44%,#0c322e00 69%)}
 .hero h1{font:700 clamp(31px,3.25vw,46px)/1.35 SimSun,"Songti SC",serif;letter-spacing:1px;margin:10px 0}
-.hero p{color:#fff8e8;margin-bottom:21px;text-shadow:0 1px 4px #152c28;font-size:16px}
+.hero p{color:#fff8e8;margin-bottom:21px;text-shadow:0 1px 4px #152c28;font-size:16px;text-wrap:balance}
 .hero .btn{background:#ffe0a2;color:#182f27;border:0;padding:10px 22px;font-weight:700}
 .hero .btn:hover{background:white}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero .first{background:#0c322ec4;box-shadow:inset 0 0 0 1px #fff9df99;color:#fff9eb;gap:10px}
+.hero .first:hover{color:#142f2b}
+.hero .btn:focus-visible{outline-color:#fff}
+#coach-status{margin-top:10px;font-size:13px;line-height:1.6;color:#fdf8e9;text-shadow:0 1px 4px #0c322e}
+.manual-coach{margin-top:14px;padding:16px;background:#e4eee6;border-radius:12px;font-size:14px}
+.manual-coach label{font-weight:700}
+.manual-coach a{margin-left:12px;text-decoration:underline;color:var(--green)}
 .hero small{color:#f8c484;letter-spacing:.17em}
 .title{margin:28px 0 14px}
 .title a,.muted,footer{font-size:14px;color:var(--sub)}
@@ -102,12 +110,13 @@ table{display:block;overflow:auto;border-collapse:collapse;font-size:14px}
 th,td{min-width:120px;text-align:left;border:1px solid var(--line);padding:7px}th{background:#ecebde}hr{border:none;border-top:1px solid var(--line)}
 @media(max-width:965px){
  .studio{width:72%}.hero::before{background:linear-gradient(90deg,#0c322e 28%,#0c322ec9 44%,transparent 74%)}
- .hero p{max-width:20em}.pad{padding:12px 14px 16px}.grid{gap:12px}.links{gap:20px}
+ .pad{padding:12px 14px 16px}.grid{gap:12px}.links{gap:20px}
 }
+@media(min-width:781px){.studio{min-width:590px}}
 @media(max-width:780px){
  header{margin-bottom:16px}nav{gap:12px;padding:14px 0}.links{width:100%;justify-content:space-between;gap:6px;font-size:14px}
  .brand{font-size:19px}.brand img{width:32px;height:32px}
- .hero{padding:22px 5%}.hero h1{font-size:28px}.hero p{max-width:17em;font-size:14px}.hero small{font-size:11px}
+ .hero{padding:22px 5%}.hero h1{font-size:28px}.hero p{font-size:14px}.hero small{font-size:11px}
  .studio{width:82%}.hero::before{background:linear-gradient(90deg,#0c322e 19%,#0c322edb 34%,transparent 86%)}
  .grid,.pair,.docs{grid-template-columns:1fr;gap:12px}.cover{display:grid;grid-template-columns:37% 1fr}
  .window{position:relative;aspect-ratio:auto}.cover .window .scene{width:100%;min-height:100%;position:absolute;top:50%;transform:translateY(-50%)}
@@ -120,13 +129,20 @@ th,td{min-width:120px;text-align:left;border:1px solid var(--line);padding:7px}t
  .exercise{padding:16px}.crumb{gap:10px}.crumb button{padding:5px 9px}.filter{gap:7px}.filter input,.filter select{font-size:14px;padding:8px}
 }
 @media(min-width:546px) and (max-width:780px){
- .cover .window{aspect-ratio:1.8}.studio{width:90%}.hero::before{background:linear-gradient(90deg,#0c322efc 12%,#0c322edb 33%,transparent 88%)}
+ .cover .window{aspect-ratio:1.8}.studio{width:90%;min-width:525px}.hero::before{background:linear-gradient(90deg,#0c322efc 12%,#0c322edb 33%,transparent 88%)}
 }
 @media(max-width:545px){
+ .hero-actions{gap:8px}
+ .hero .btn{padding:10px 12px;font-size:13px}
+ #coach-status{font-size:12px}
  .hero{align-items:end;padding:41% 6% 22px}.hero .studio{width:100%;top:0;transform:none}
  .hero::before{background:linear-gradient(0deg,#0c322e 0%,#0c322e calc(100% - 48vw),transparent calc(100% - 25vw))}
  .hero small{display:none}.hero h1{font-size:clamp(24px,7vw,32px)}.hero p{max-width:none;font-size:13px;margin-bottom:15px}
  .cover .window .scene{width:auto;height:100%;min-width:100%;left:50%;top:0;transform:translateX(-50%)}.cover .window .shot0{left:0;transform:none}.pad small{font-size:11px;letter-spacing:0}
  .pad{padding:10px 12px 13px}.pad h3{font-size:18px}.title a{font-size:13px}
  .filter select{max-width:42%}.reader h1{font-size:25px}fieldset{gap:4px 14px;font-size:14px}footer{font-size:12px}
+}
+@media(max-width:370px){
+ .hero .btn{padding:10px 8px;gap:5px}
+ .hero-actions{gap:6px}
 }
